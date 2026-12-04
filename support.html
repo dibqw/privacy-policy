@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Record Scheduler — Support</title>
+    <meta name="description" content="Official support page for Record Scheduler on iOS." />
+    <link rel="icon" type="image/png" href="AppIcon.png" />
+    <link rel="apple-touch-icon" href="AppIcon.png" />
+    <meta property="og:title" content="Record Scheduler — Support" />
+    <meta property="og:description" content="App support and frequently asked questions for Record Scheduler." />
+    <meta property="og:image" content="AppIcon.png" />
+    <style>
+        :root {
+          --bg: #f5f5f7;
+          --card: #ffffff;
+          --text: #1d1d1f;
+          --muted: #6e6e73;
+          --accent: #0071e3;
+          --accent-hover: #0077ed;
+          --border: #e5e5ea;
+          --radius: 16px;
+        }
+
+        @media (prefers-color-scheme: dark) {
+          :root {
+            --bg: #000000;
+            --card: #1c1c1e;
+            --text: #f5f5f7;
+            --muted: #a1a1a6;
+            --accent: #0a84ff;
+            --accent-hover: #409cff;
+            --border: #2c2c2e;
+          }
+        }
+
+        * {
+          box-sizing: border-box;
+          margin: 0;
+          padding: 0;
+        }
+
+        body {
+          font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+          background: var(--bg);
+          color: var(--text);
+          line-height: 1.6;
+          -webkit-font-smoothing: antialiased;
+          padding: 32px 16px 64px;
+        }
+
+        .container {
+          max-width: 760px;
+          margin: 0 auto;
+        }
+
+        .top-header {
+          text-align: center;
+          margin-bottom: 24px;
+        }
+
+        .lang-switcher {
+          display: inline-flex;
+          gap: 6px;
+          background: var(--card);
+          border: 1px solid var(--border);
+          border-radius: 999px;
+          padding: 4px;
+        }
+
+        .lang-btn {
+          border: none;
+          background: transparent;
+          color: var(--muted);
+          font-size: 0.875rem;
+          font-weight: 500;
+          padding: 6px 14px;
+          border-radius: 999px;
+          cursor: pointer;
+          transition: background 0.15s ease, color 0.15s ease;
+        }
+
+        .lang-btn.active {
+          background: var(--accent);
+          color: #ffffff;
+        }
+
+        .app-logo {
+          width: 72px;
+          height: 72px;
+          flex-shrink: 0;
+          border-radius: 22.5%;
+          border: 1px solid var(--border);
+          box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+          object-fit: cover;
+        }
+
+        @media (prefers-color-scheme: dark) {
+          .app-logo {
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+          }
+        }
+
+        .hero {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 20px;
+          margin-bottom: 32px;
+          text-align: left;
+        }
+
+        .hero-text {
+          display: flex;
+          flex-direction: column;
+        }
+
+        h1 {
+          font-size: 2.2rem;
+          font-weight: 700;
+          letter-spacing: -0.02em;
+          margin-bottom: 4px;
+          line-height: 1.2;
+        }
+
+        .subtitle {
+          color: var(--muted);
+          font-size: 1.05rem;
+        }
+
+        @media (max-width: 540px) {
+          .hero {
+            gap: 14px;
+          }
+          .app-logo {
+            width: 56px;
+            height: 56px;
+          }
+          h1 {
+            font-size: 1.6rem;
+          }
+          .subtitle {
+            font-size: 0.95rem;
+          }
+        }
+
+        .card {
+          background: var(--card);
+          border: 1px solid var(--border);
+          border-radius: var(--radius);
+          padding: 28px;
+          margin-bottom: 20px;
+        }
+
+        h2 {
+          font-size: 1.25rem;
+          font-weight: 600;
+          margin-bottom: 12px;
+        }
+
+        p {
+          color: var(--muted);
+          margin-bottom: 14px;
+        }
+
+        p:last-child {
+          margin-bottom: 0;
+        }
+
+        .button {
+          display: inline-block;
+          background: var(--accent);
+          color: #ffffff;
+          text-decoration: none;
+          font-weight: 600;
+          padding: 12px 22px;
+          border-radius: 10px;
+          margin: 8px 0 14px;
+          transition: background 0.15s ease;
+        }
+
+        .button:hover {
+          background: var(--accent-hover);
+        }
+
+        .hint-list {
+          margin: 8px 0 0 20px;
+          color: var(--muted);
+          font-size: 0.95rem;
+        }
+
+        .hint-list li {
+          margin-bottom: 4px;
+        }
+
+        details {
+          border-top: 1px solid var(--border);
+          padding: 16px 0;
+        }
+
+        details:first-of-type {
+          border-top: none;
+          padding-top: 4px;
+        }
+
+        details:last-of-type {
+          padding-bottom: 0;
+        }
+
+        summary {
+          font-weight: 600;
+          cursor: pointer;
+          list-style: none;
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          gap: 12px;
+        }
+
+        summary::-webkit-details-marker {
+          display: none;
+        }
+
+        summary::after {
+          content: "+";
+          font-size: 1.25rem;
+          color: var(--muted);
+          flex-shrink: 0;
+        }
+
+        details[open] summary::after {
+          content: "−";
+        }
+
+        details p {
+          margin-top: 10px;
+          font-size: 0.96rem;
+        }
+
+        footer {
+          text-align: center;
+          color: var(--muted);
+          font-size: 0.875rem;
+          margin-top: 32px;
+        }
+
+        footer a {
+          color: var(--accent);
+          text-decoration: none;
+        }
+
+        footer a:hover {
+          text-decoration: underline;
+        }
+
+        .lang-section {
+          display: none;
+        }
+
+        .lang-section.active {
+          display: block;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="top-header">
+        <nav class="lang-switcher" aria-label="Language">
+            <button class="lang-btn active" data-lang="en" type="button">English</button>
+            <button class="lang-btn" data-lang="bg" type="button">Български</button>
+            <button class="lang-btn" data-lang="es" type="button">Español</button>
+        </nav>
+    </div>
+
+    <!-- ================= ENGLISH ================= -->
+    <main class="lang-section active" data-lang="en">
+        <header class="hero">
+            <img class="app-logo" src="AppIcon.png" alt="Record Scheduler App Icon" width="72" height="72" />
+            <div class="hero-text">
+                <h1>Record Scheduler</h1>
+                <p class="subtitle">App Support &amp; Frequently Asked Questions</p>
+            </div>
+        </header>
+
+        <section class="card">
+            <h2>Contact Support</h2>
+            <p>
+                Need help, found a bug, or have a feature request? Send us an email and we will get back to you as soon as possible.
+            </p>
+            <a class="button" href="mailto:casdelamir@gmail.com?subject=Record%20Scheduler%20Support">
+                Email casdelamir@gmail.com
+            </a>
+            <p>To help us resolve your issue faster, please include:</p>
+            <ul class="hint-list">
+                <li>Your iPhone or iPad model and iOS version</li>
+                <li>The app version of Record Scheduler</li>
+                <li>A short description of what happened and steps to reproduce it</li>
+            </ul>
+        </section>
+
+        <section class="card">
+            <h2>Frequently Asked Questions</h2>
+
+            <details>
+                <summary>Why does Record Scheduler request Microphone permission?</summary>
+                <p>
+                    Microphone access is required to record your audio notes, interviews, and scheduled recordings. If you previously denied access, you can enable it in
+                    <strong>Settings &rarr; Privacy &amp; Security &rarr; Microphone &rarr; Record Scheduler</strong>.
+                </p>
+            </details>
+
+            <details>
+                <summary>Can recordings continue in the background or with the screen locked?</summary>
+                <p>
+                    Yes. Record Scheduler supports background audio recording so your active recording can continue while you switch apps or lock your screen.
+                </p>
+            </details>
+
+            <details>
+                <summary>How do I see active recording status on the Lock Screen?</summary>
+                <p>
+                    Record Scheduler supports Live Activities. Make sure Live Activities are enabled under
+                    <strong>Settings &rarr; Apps &rarr; Record Scheduler &rarr; Live Activities</strong>.
+                </p>
+            </details>
+
+            <details>
+                <summary>Where are my recordings stored, and how can I export them?</summary>
+                <p>
+                    Your recordings are stored locally on your device. Because file sharing is enabled, you can also view, copy, or back up your files directly from the iOS <strong>Files</strong> app under <strong>On My iPhone / iPad &rarr; Record Scheduler</strong>.
+                </p>
+            </details>
+
+            <details>
+                <summary>Why does the app download additional audio/speech files?</summary>
+                <p>
+                    Optional on-device processing models are downloaded securely to your device so processing can run locally without sending your audio to external servers. Make sure you have an active internet connection and sufficient storage space when downloading.
+                </p>
+            </details>
+
+            <details>
+                <summary>Does Record Scheduler collect or track my personal data?</summary>
+                <p>
+                    No. Record Scheduler does not track you across apps or websites and does not collect your personal data. Your recordings stay on your device.
+                </p>
+            </details>
+        </section>
+
+        <footer>
+            <p>&copy; <span class="year"></span> Record Scheduler. All rights reserved.</p>
+        </footer>
+    </main>
+
+    <!-- ================= BULGARIAN ================= -->
+    <main class="lang-section" data-lang="bg">
+        <header class="hero">
+            <img class="app-logo" src="AppIcon.png" alt="Record Scheduler App Icon" width="72" height="72" />
+            <div class="hero-text">
+                <h1>Планирани записи</h1>
+                <p class="subtitle">Поддръжка и често задавани въпроси</p>
+            </div>
+        </header>
+
+        <section class="card">
+            <h2>Свържете се с поддръжката</h2>
+            <p>
+                Имате нужда от помощ, открихте проблем или имате идея за нова функция? Пишете ни по имейл и ще ви отговорим възможно най-скоро.
+            </p>
+            <a class="button" href="mailto:casdelamir@gmail.com?subject=Record%20Scheduler%20Support">
+                Имейл: casdelamir@gmail.com
+            </a>
+            <p>За да решим проблема по-бързо, моля посочете:</p>
+            <ul class="hint-list">
+                <li>Модела на вашия iPhone или iPad и версията на iOS</li>
+                <li>Версията на приложението „Планирани записи“</li>
+                <li>Кратко описание на проблема и как може да бъде възпроизведен</li>
+            </ul>
+        </section>
+
+        <section class="card">
+            <h2>Често задавани въпроси</h2>
+
+            <details>
+                <summary>Защо приложението иска достъп до микрофона?</summary>
+                <p>
+                    Достъпът до микрофона е необходим за записване на аудио бележки, интервюта и планирани записи. Ако сте го отказали, можете да го включите от
+                    <strong>Настройки &rarr; Поверителност и сигурност &rarr; Микрофон &rarr; Планирани записи</strong>.
+                </p>
+            </details>
+
+            <details>
+                <summary>Продължава ли записът във фонов режим или при заключен екран?</summary>
+                <p>
+                    Да. Приложението поддържа фонов аудио запис, така че активният запис продължава, докато използвате други приложения или заключите екрана.
+                </p>
+            </details>
+
+            <details>
+                <summary>Как да виждам активния запис на заключения екран?</summary>
+                <p>
+                    Приложението поддържа Live Activities (Дейности на живо). Уверете се, че са разрешени от
+                    <strong>Настройки &rarr; Приложения &rarr; Планирани записи &rarr; Live Activities</strong>.
+                </p>
+            </details>
+
+            <details>
+                <summary>Къде се съхраняват записите ми и как мога да ги експортирам?</summary>
+                <p>
+                    Записите се съхраняват локално на вашето устройство. Можете да ги преглеждате, копирате или архивирате и директно през приложението <strong>Файлове (Files)</strong> в <strong>На моя iPhone / iPad &rarr; Планирани записи</strong>.
+                </p>
+            </details>
+
+            <details>
+                <summary>Защо приложението изтегля допълнителни файлове/модели?</summary>
+                <p>
+                    Допълнителните модели се изтеглят локално на устройството, за да може обработката да се извършва на самото устройство, без да изпращате аудио файловете си към външни сървъри.
+                </p>
+            </details>
+
+            <details>
+                <summary>Събира ли приложението лични данни?</summary>
+                <p>
+                    Не. „Планирани записи“ не проследява вашата активност и не събира лични данни. Вашите записи остават на устройството ви.
+                </p>
+            </details>
+        </section>
+
+        <footer>
+            <p>&copy; <span class="year"></span> Планирани записи. Всички права запазени.</p>
+        </footer>
+    </main>
+
+    <!-- ================= SPANISH ================= -->
+    <main class="lang-section" data-lang="es">
+        <header class="hero">
+            <img class="app-logo" src="AppIcon.png" alt="Record Scheduler App Icon" width="72" height="72" />
+            <div class="hero-text">
+                <h1>Planificador de Grabaciones</h1>
+                <p class="subtitle">Soporte y Preguntas Frecuentes</p>
+            </div>
+        </header>
+
+        <section class="card">
+            <h2>Contactar con Soporte</h2>
+            <p>
+                ¿Necesitas ayuda, encontraste un error o tienes una sugerencia? Envíanos un correo electrónico y te responderemos lo antes posible.
+            </p>
+            <a class="button" href="mailto:casdelamir@gmail.com?subject=Planificador%20de%20Grabaciones%20Soporte">
+                Correo: casdelamir@gmail.com
+            </a>
+            <p>Para ayudarnos a resolver tu consulta más rápido, incluye:</p>
+            <ul class="hint-list">
+                <li>Tu modelo de iPhone o iPad y versión de iOS</li>
+                <li>La versión de Planificador de Grabaciones</li>
+                <li>Una breve descripción del problema y los pasos para reproducirlo</li>
+            </ul>
+        </section>
+
+        <section class="card">
+            <h2>Preguntas Frecuentes</h2>
+
+            <details>
+                <summary>¿Por qué la app solicita acceso al micrófono?</summary>
+                <p>
+                    El acceso al micrófono es necesario para grabar notas de audio, entrevistas y grabaciones programadas. Si lo rechazaste anteriormente, puedes activarlo en
+                    <strong>Ajustes &rarr; Privacidad y seguridad &rarr; Micrófono &rarr; Planificador de Grabaciones</strong>.
+                </p>
+            </details>
+
+            <details>
+                <summary>¿Pueden continuar las grabaciones en segundo plano o con la pantalla bloqueada?</summary>
+                <p>
+                    Sí. Planificador de Grabaciones admite grabación de audio en segundo plano para que tu grabación activa continúe mientras cambias de app o bloqueas la pantalla.
+                </p>
+            </details>
+
+            <details>
+                <summary>¿Cómo veo el estado de la grabación en la pantalla bloqueada?</summary>
+                <p>
+                    La app es compatible con Actividades en directo (Live Activities). Asegúrate de tenerlas activadas en
+                    <strong>Ajustes &rarr; Apps &rarr; Planificador de Grabaciones &rarr; Actividades en directo</strong>.
+                </p>
+            </details>
+
+            <details>
+                <summary>¿Dónde se guardan mis grabaciones y cómo puedo exportarlas?</summary>
+                <p>
+                    Tus grabaciones se guardan localmente en tu dispositivo. También puedes verlas, copiarlas o respaldarlas desde la app <strong>Archivos (Files)</strong> de iOS en <strong>En mi iPhone / iPad &rarr; Planificador de Grabaciones</strong>.
+                </p>
+            </details>
+
+            <details>
+                <summary>¿Por qué la app descarga archivos o modelos adicionales?</summary>
+                <p>
+                    Los modelos de procesamiento opcionales se descargan en tu dispositivo para funcionar de forma local sin enviar tu audio a servidores externos.
+                </p>
+            </details>
+
+            <details>
+                <summary>¿Planificador de Grabaciones recopila o rastrea mis datos personales?</summary>
+                <p>
+                    No. La app no realiza seguimiento ni recopila datos personales. Tus grabaciones permanecen en tu dispositivo.
+                </p>
+            </details>
+        </section>
+
+        <footer>
+            <p>&copy; <span class="year"></span> Planificador de Grabaciones. Todos los derechos reservados.</p>
+        </footer>
+    </main>
+</div>
+
+<script>
+    const supportedLangs = ["en", "bg", "es"];
+    const titles = {
+      en: "Record Scheduler — Support",
+      bg: "Планирани записи — Поддръжка",
+      es: "Planificador de Grabaciones — Soporte"
+    };
+
+    function setLanguage(lang) {
+      if (!supportedLangs.includes(lang)) lang = "en";
+      document.documentElement.lang = lang;
+      document.title = titles[lang];
+
+      document.querySelectorAll(".lang-section").forEach((el) => {
+        el.classList.toggle("active", el.dataset.lang === lang);
+      });
+
+      document.querySelectorAll(".lang-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.lang === lang);
+      });
+    }
+
+    document.querySelectorAll(".year").forEach((el) => {
+      el.textContent = new Date().getFullYear();
+    });
+
+    document.querySelectorAll(".lang-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const lang = btn.dataset.lang;
+        setLanguage(lang);
+        const url = new URL(window.location.href);
+        url.searchParams.set("lang", lang);
+        window.history.replaceState({}, "", url);
+      });
+    });
+
+    const paramLang = new URLSearchParams(window.location.search).get("lang");
+    const browserLang = (navigator.language || "en").slice(0, 2).toLowerCase();
+    setLanguage(supportedLangs.includes(paramLang) ? paramLang : browserLang);
+</script>
+</body>
+</html>
