@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Record Scheduler — Schedule, Record &amp; Transcribe Audio Privately</title>
+    <meta name="description" content="Record audio instantly or automatically at the time you choose, then transcribe it with private, offline Whisper AI in 90+ languages. Get Record Scheduler on Google Play." />
+    <meta name="theme-color" content="#B10000" />
+    <link rel="icon" type="image/png" href="assets/AppIcon.png" />
+    <link rel="apple-touch-icon" href="assets/AppIcon.png" />
+
+    <!-- Open Graph / Social -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Record Scheduler — Schedule, Record &amp; Transcribe" />
+    <meta property="og:description" content="Scheduled audio recordings and private on-device AI transcription in 90+ languages. Get it on Google Play." />
+    <meta property="og:image" content="assets/AppIcon.png" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Record Scheduler — Schedule, Record &amp; Transcribe" />
+    <meta name="twitter:description" content="Scheduled audio recordings and private on-device AI transcription in 90+ languages." />
+    <meta name="twitter:image" content="assets/AppIcon.png" />
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Record Scheduler",
+      "operatingSystem": "ANDROID",
+      "applicationCategory": "MultimediaApplication",
+      "description": "Record audio instantly or on a schedule and transcribe it privately with on-device Whisper AI in 90+ languages.",
+      "url": "https://play.google.com/store/apps/details?id=com.beta.recordingApp",
+      "installUrl": "https://play.google.com/store/apps/details?id=com.beta.recordingApp",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "author": { "@type": "Person", "name": "Del_" }
+    }
+    </script>
+
+    <script>
+      // Defined early so screenshot onload handlers can never fire before it exists.
+      // Reveals the screenshots section only when images exist in assets/screenshots/.
+      function showShot(img) {
+        img.parentElement.hidden = false;
+        document.getElementById("screenshots").hidden = false;
+      }
+    </script>
+
+    <style>
+        :root {
+          --bg: #ffffff;
+          --card: #ffffff;
+          --text: #1d1d1f;
+          --muted: #6e6e73;
+          --accent: #B10000;
+          --accent-hover: #910000;
+          --accent-soft: rgba(177, 0, 0, 0.1);
+          --red: #BA1A1A;
+          --green: #34c759;
+          --border: #e5e5ea;
+          --radius: 16px;
+          --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+          --phone-frame: #1d1d1f;
+          --nav-bg: rgba(255, 255, 255, 0.8);
+          --btn-text: #FFFFFF;
+        }
+
+        @media (prefers-color-scheme: dark) {
+          :root {
+            --bg: #120504;
+            --card: #1A0907;
+            --text: #FFDAD4;
+            --muted: #AF8781;
+            --accent: #FFB4A8;
+            --accent-hover: #FFC4BA;
+            --accent-soft: rgba(255, 180, 168, 0.16);
+            --red: #FFB4AB;
+            --green: #30d158;
+            --border: #3A1B17;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            --phone-frame: #3a3a3c;
+            --nav-bg: rgba(18, 5, 4, 0.72);
+            --btn-text: #690000;
+          }
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+          font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+          background: var(--bg);
+          color: var(--text);
+          line-height: 1.6;
+          -webkit-font-smoothing: antialiased;
+        }
+
+        a { color: var(--accent); }
+
+        .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+        /* ---------- Nav ---------- */
+        .nav {
+          position: sticky;
+          top: 0;
+          z-index: 10;
+          background: var(--nav-bg);
+          backdrop-filter: saturate(180%) blur(20px);
+          -webkit-backdrop-filter: saturate(180%) blur(20px);
+          border-bottom: 1px solid var(--border);
+        }
+
+        .nav-inner {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 12px;
+          height: 60px;
+        }
+
+        .brand {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          font-weight: 600;
+          color: var(--text);
+          text-decoration: none;
+          white-space: nowrap;
+          overflow: hidden;
+        }
+
+        .brand img { width: 32px; height: 32px; border-radius: 22.5%; border: 1px solid var(--border); }
+        .brand span { overflow: hidden; text-overflow: ellipsis; }
+
+        .nav-actions { display: flex; align-items: center; gap: 10px; }
+
+        .lang-switcher {
+          display: inline-flex;
+          gap: 2px;
+          background: var(--card);
+          border: 1px solid var(--border);
+          border-radius: 999px;
+          padding: 3px;
+        }
+
+        .lang-btn {
+          border: none;
+          background: transparent;
+          color: var(--muted);
+          font-size: 0.8rem;
+          font-weight: 600;
+          padding: 5px 10px;
+          border-radius: 999px;
+          cursor: pointer;
+          transition: background 0.15s ease, color 0.15s ease;
+        }
+
+        .lang-btn.active { background: var(--accent); color: var(--btn-text); }
+
+        .btn {
+          display: inline-block;
+          background: var(--accent);
+          color: var(--btn-text);
+          text-decoration: none;
+          font-weight: 600;
+          font-size: 0.9rem;
+          padding: 8px 16px;
+          border-radius: 999px;
+          transition: background 0.15s ease;
+          white-space: nowrap;
+        }
+
+        .btn:hover { background: var(--accent-hover); }
+
+        @media (max-width: 600px) {
+          .nav-cta { display: none; }
+          .brand span { display: none; }
+        }
+
+        /* ---------- Hero ---------- */
+        .hero {
+          display: grid;
+          grid-template-columns: 1fr;
+          gap: 48px;
+          align-items: center;
+          padding: 56px 0 72px;
+        }
+
+        @media (min-width: 900px) {
+          .hero { grid-template-columns: 1.1fr 0.9fr; padding: 88px 0 96px; }
+        }
+
+        .eyebrow {
+          display: inline-block;
+          background: var(--accent-soft);
+          color: var(--accent);
+          font-size: 0.8rem;
+          font-weight: 600;
+          letter-spacing: 0.02em;
+          padding: 6px 12px;
+          border-radius: 999px;
+          margin-bottom: 18px;
+        }
+
+        .hero h1 {
+          font-size: clamp(2.3rem, 5.5vw, 3.8rem);
+          line-height: 1.07;
+          letter-spacing: -0.03em;
+          font-weight: 700;
+          margin-bottom: 18px;
+        }
+
+        .hero h1 .accent {
+          background: linear-gradient(90deg, var(--accent), var(--red));
+          -webkit-background-clip: text;
+          background-clip: text;
+          color: transparent;
+        }
+
+        .hero .lead {
+          font-size: clamp(1.05rem, 1.8vw, 1.25rem);
+          color: var(--muted);
+          max-width: 560px;
+          margin-bottom: 28px;
+        }
+
+        .play-badge { display: inline-block; line-height: 0; border-radius: 12px; transition: transform 0.15s ease; }
+        .play-badge:hover { transform: translateY(-2px); }
+        .play-badge img { height: 72px; width: auto; margin-left: -10px; }
+
+        .hero-note { color: var(--muted); font-size: 0.9rem; margin-top: 10px; }
+
+        /* ---------- Phone mockup ---------- */
+        .mockup-wrap { position: relative; display: flex; justify-content: center; padding: 20px 0; }
+
+        .mockup-glow {
+          position: absolute;
+          inset: 10% 5%;
+          background: radial-gradient(circle at 30% 30%, rgba(177, 0, 0, 0.35), transparent 60%),
+                      radial-gradient(circle at 70% 70%, rgba(186, 26, 26, 0.28), transparent 60%);
+          filter: blur(40px);
+          z-index: 0;
+        }
+
+        .phone {
+          position: relative;
+          z-index: 1;
+          width: 270px;
+          height: 550px;
+          background: var(--card);
+          border: 10px solid var(--phone-frame);
+          border-radius: 46px;
+          box-shadow: var(--shadow);
+          padding: 34px 18px 16px;
+          display: flex;
+          flex-direction: column;
+          overflow: hidden;
+        }
+
+        /* Removed phone::before for screenshot */
+
+        .phone-title { font-weight: 700; font-size: 1.05rem; text-align: center; }
+
+        .phone-chip {
+          margin: 10px auto 0;
+          font-size: 0.68rem;
+          font-weight: 600;
+          color: var(--accent);
+          background: var(--accent-soft);
+          padding: 4px 10px;
+          border-radius: 999px;
+          white-space: nowrap;
+        }
+
+        .phone-status {
+          margin-top: 26px;
+          text-align: center;
+          color: var(--red);
+          font-weight: 600;
+          font-size: 0.85rem;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 6px;
+        }
+
+        .rec-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--red); animation: blink 1.2s infinite; }
+
+        .timer {
+          text-align: center;
+          font-size: 2.3rem;
+          font-weight: 300;
+          font-variant-numeric: tabular-nums;
+          letter-spacing: 0.02em;
+          margin-top: 4px;
+        }
+
+        .wave {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 3px;
+          height: 110px;
+          margin: 18px 0 22px;
+        }
+
+        .wave span {
+          display: block;
+          width: 4px;
+          height: var(--h, 40%);
+          border-radius: 4px;
+          background: linear-gradient(180deg, var(--accent), var(--red));
+          animation: wave 1.1s ease-in-out infinite alternate;
+          animation-delay: var(--d, 0s);
+          transform-origin: center;
+        }
+
+        .rec-btn {
+          width: 70px;
+          height: 70px;
+          margin: 0 auto;
+          border-radius: 50%;
+          border: 4px solid var(--border);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+
+        .rec-btn::after { content: ""; width: 26px; height: 26px; border-radius: 7px; background: var(--red); }
+
+        .tabbar {
+          margin-top: auto;
+          display: grid;
+          grid-template-columns: repeat(4, 1fr);
+          border-top: 1px solid var(--border);
+          padding-top: 10px;
+          font-size: 0.62rem;
+          color: var(--muted);
+          text-align: center;
+        }
+
+        .tabbar span::before {
+          content: "";
+          display: block;
+          width: 18px;
+          height: 18px;
+          margin: 0 auto 3px;
+          border-radius: 6px;
+          background: var(--border);
+        }
+
+        .tabbar span.active { color: var(--accent); font-weight: 600; }
+        .tabbar span.active::before { background: var(--accent); }
+
+        .float-card {
+          position: absolute;
+          z-index: 2;
+          background: var(--card);
+          border: 1px solid var(--border);
+          border-radius: 14px;
+          box-shadow: var(--shadow);
+          padding: 10px 14px;
+          font-size: 0.8rem;
+          font-weight: 600;
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          animation: float 5s ease-in-out infinite;
+        }
+
+        .float-card small { display: block; color: var(--muted); font-weight: 500; font-size: 0.72rem; }
+
+        .float-icon {
+          width: 30px;
+          height: 30px;
+          border-radius: 9px;
+          display: grid;
+          place-items: center;
+          font-size: 0.95rem;
+          flex-shrink: 0;
+        }
+
+        .float-1 { top: 18%; left: calc(50% - 250px); }
+        .float-2 { bottom: 16%; right: calc(50% - 250px); animation-delay: -2.5s; }
+
+        .progress { width: 90px; height: 5px; background: var(--border); border-radius: 999px; margin-top: 5px; overflow: hidden; }
+        .progress i { display: block; height: 100%; width: 64%; background: var(--green); border-radius: inherit; animation: progress 4s ease-in-out infinite; }
+
+        @media (max-width: 560px) {
+          .float-1 { left: 0; top: 6%; }
+          .float-2 { right: 0; bottom: 6%; }
+          .float-card { font-size: 0.72rem; padding: 8px 10px; }
+        }
+
+        /* ---------- Sections ---------- */
+        section.block { padding: 72px 0; }
+        section.block.alt { background: var(--card); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+
+        .section-head { text-align: center; max-width: 680px; margin: 0 auto 44px; }
+
+        .section-head h2 {
+          font-size: clamp(1.8rem, 3.6vw, 2.6rem);
+          line-height: 1.15;
+          letter-spacing: -0.02em;
+          margin-bottom: 12px;
+        }
+
+        .section-head p { color: var(--muted); font-size: 1.08rem; }
+
+        /* Features */
+        .grid { display: grid; gap: 20px; grid-template-columns: 1fr; }
+        @media (min-width: 600px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (min-width: 900px) { .grid.three { grid-template-columns: repeat(3, 1fr); } }
+
+        .card {
+          background: var(--card);
+          border: 1px solid var(--border);
+          border-radius: var(--radius);
+          padding: 28px;
+          transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .alt .card { background: var(--bg); }
+
+        .card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+
+        .card .icon {
+          width: 46px;
+          height: 46px;
+          border-radius: 12px;
+          display: grid;
+          place-items: center;
+          font-size: 1.35rem;
+          margin-bottom: 16px;
+          background: var(--accent-soft);
+        }
+
+        .card h3 { font-size: 1.12rem; margin-bottom: 8px; }
+        .card p { color: var(--muted); font-size: 0.97rem; }
+
+        /* Gallery */
+        .gallery {
+          display: flex;
+          gap: 18px;
+          overflow-x: auto;
+          scroll-snap-type: x mandatory;
+          padding: 4px 4px 18px;
+          -webkit-overflow-scrolling: touch;
+        }
+
+        .gallery figure { flex: 0 0 auto; scroll-snap-align: center; text-align: center; }
+
+        .gallery img {
+          height: 480px;
+          width: auto;
+          border-radius: 24px;
+          border: 1px solid var(--border);
+          box-shadow: var(--shadow);
+          display: block;
+        }
+
+        .gallery figcaption { color: var(--muted); font-size: 0.9rem; margin-top: 10px; }
+
+        @media (max-width: 560px) { .gallery img { height: 400px; } }
+
+        /* Steps */
+        .steps { counter-reset: step; }
+        .step { position: relative; padding-top: 64px; }
+        .step::before {
+          counter-increment: step;
+          content: counter(step);
+          position: absolute;
+          top: 24px;
+          left: 28px;
+          width: 34px;
+          height: 34px;
+          border-radius: 50%;
+          background: var(--accent);
+          color: var(--btn-text);
+          font-weight: 700;
+          display: grid;
+          place-items: center;
+        }
+
+        /* Premium */
+        .premium {
+          position: relative;
+          border-radius: 24px;
+          padding: 2px;
+          background: linear-gradient(135deg, var(--accent), var(--red));
+        }
+
+        .premium-inner {
+          background: var(--card);
+          border-radius: 22px;
+          padding: 40px 32px;
+          display: grid;
+          gap: 32px;
+          grid-template-columns: 1fr;
+        }
+
+        @media (min-width: 900px) { .premium-inner { grid-template-columns: 1fr 1fr; align-items: center; padding: 48px; } }
+
+        .premium h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); letter-spacing: -0.02em; line-height: 1.2; margin-bottom: 12px; }
+        .premium p { color: var(--muted); }
+
+        .check-list { list-style: none; display: grid; gap: 14px; }
+        .check-list li { display: flex; gap: 12px; align-items: flex-start; }
+        .check-list li::before {
+          content: "✓";
+          flex-shrink: 0;
+          width: 24px;
+          height: 24px;
+          border-radius: 50%;
+          background: var(--green);
+          color: var(--bg);
+          font-size: 0.8rem;
+          font-weight: 700;
+          display: grid;
+          place-items: center;
+          margin-top: 1px;
+        }
+
+        .trial-note {
+          margin-top: 18px;
+          font-size: 0.92rem;
+          background: var(--accent-soft);
+          color: var(--text);
+          padding: 12px 16px;
+          border-radius: 12px;
+        }
+
+        /* Privacy */
+        .privacy { text-align: center; max-width: 720px; margin: 0 auto; }
+        .privacy .shield { font-size: 2.6rem; margin-bottom: 12px; }
+        .privacy h2 { font-size: clamp(1.7rem, 3.4vw, 2.4rem); letter-spacing: -0.02em; line-height: 1.2; margin-bottom: 12px; }
+        .privacy p { color: var(--muted); font-size: 1.05rem; margin-bottom: 18px; }
+        .privacy a { font-weight: 600; text-decoration: none; }
+        .privacy a:hover { text-decoration: underline; }
+
+        .pills { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 22px; }
+        .pills span {
+          background: var(--card);
+          border: 1px solid var(--border);
+          border-radius: 999px;
+          padding: 6px 14px;
+          font-size: 0.88rem;
+          font-weight: 500;
+        }
+
+        /* Final CTA */
+        .final-cta { text-align: center; }
+        .final-cta img.app-icon {
+          width: 96px;
+          height: 96px;
+          border-radius: 22.5%;
+          border: 1px solid var(--border);
+          box-shadow: var(--shadow);
+          margin-bottom: 20px;
+        }
+        .final-cta h2 { font-size: clamp(1.8rem, 3.6vw, 2.6rem); letter-spacing: -0.02em; line-height: 1.15; margin-bottom: 10px; }
+        .final-cta p { color: var(--muted); font-size: 1.08rem; margin-bottom: 22px; }
+        .final-cta .play-badge img { margin-left: 0; }
+
+        /* Footer */
+        footer { border-top: 1px solid var(--border); padding: 32px 0 48px; color: var(--muted); font-size: 0.9rem; }
+        .footer-inner { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center; }
+        .footer-links { display: flex; flex-wrap: wrap; gap: 20px; }
+        footer a { color: var(--muted); text-decoration: none; }
+        footer a:hover { color: var(--accent); }
+
+        /* Reveal on scroll */
+        .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.6s ease, transform 0.6s ease; }
+        .reveal.visible { opacity: 1; transform: none; }
+
+        /* Animations */
+        @keyframes wave { from { transform: scaleY(0.35); } to { transform: scaleY(1); } }
+        @keyframes blink { 50% { opacity: 0.25; } }
+        @keyframes float { 50% { transform: translateY(-10px); } }
+        @keyframes progress { 0% { width: 20%; } 100% { width: 92%; } }
+
+        @media (prefers-reduced-motion: reduce) {
+          html { scroll-behavior: auto; }
+          *, *::before, *::after { animation: none !important; transition: none !important; }
+          .reveal { opacity: 1; transform: none; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ================= NAV ================= -->
+<header class="nav">
+    <div class="container nav-inner">
+        <a class="brand" href="#top" aria-label="Record Scheduler">
+            <img src="assets/AppIcon.png" alt="" width="32" height="32" />
+            <span data-i18n="app_name">Record Scheduler</span>
+        </a>
+        <div class="nav-actions">
+            <nav class="lang-switcher" aria-label="Language">
+                <button class="lang-btn active" data-lang="en" type="button">EN</button>
+                <button class="lang-btn" data-lang="bg" type="button">BG</button>
+                <button class="lang-btn" data-lang="es" type="button">ES</button>
+            </nav>
+            <a class="btn nav-cta play-link" href="https://play.google.com/store/apps/details?id=com.beta.recordingApp" target="_blank" rel="noopener" data-i18n="nav_cta">Get the app</a>
+        </div>
+    </div>
+</header>
+
+<main id="top">
+    <!-- ================= HERO ================= -->
+    <div class="container">
+        <section class="hero">
+            <div>
+                <span class="eyebrow" data-i18n="hero_eyebrow">Recorder · Scheduler · On-device AI</span>
+                <h1>
+                    <span data-i18n="hero_title_1">Schedule it. Record it.</span><br />
+                    <span class="accent" data-i18n="hero_title_2">Transcribe it.</span>
+                </h1>
+                <p class="lead" data-i18n="hero_lead">
+                    Record Scheduler captures audio instantly — or automatically at the exact time you choose — and turns it into text with private, offline Whisper AI.
+                </p>
+                <a class="play-badge play-link" href="https://play.google.com/store/apps/details?id=com.beta.recordingApp" target="_blank" rel="noopener">
+                    <img class="play-badge-img" src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" data-i18n-alt="badge_alt" width="216" height="64" />
+                </a>
+                <p class="hero-note" data-i18n="hero_note">Free download · One-time Premium upgrade · No subscriptions</p>
+            </div>
+
+            <div class="mockup-wrap" aria-hidden="true">
+                <div class="mockup-glow"></div>
+
+                <div class="float-card float-1">
+                    <div class="float-icon" style="background: var(--accent-soft);">🗓️</div>
+                    <div><span data-i18n="mock_sched_title">Weekly schedule</span><small data-i18n="mock_sched_sub">Mon · Wed · Fri — 09:00</small></div>
+                </div>
+
+                <div class="phone" style="padding: 0; background: var(--phone-frame);">
+                    <img src="assets/screenshots/screen-1.png" alt="App Screen" style="width: 100%; height: 100%; object-fit: cover; border-radius: 36px;" />
+                </div>
+
+                <div class="float-card float-2">
+                    <div class="float-icon" style="background: rgba(52, 199, 89, 0.16);">✍️</div>
+                    <div><span data-i18n="mock_transcribing">Transcribing offline…</span><div class="progress"><i></i></div></div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ================= FEATURES ================= -->
+    <section class="block alt" id="features">
+        <div class="container">
+            <div class="section-head reveal">
+                <h2 data-i18n="features_title">Everything you need to capture every word</h2>
+                <p data-i18n="features_sub">From a quick voice note to a weekly lecture — record, organize and transcribe without ever leaving your device.</p>
+            </div>
+            <div class="grid three">
+                <article class="card reveal">
+                    <div class="icon">🎙️</div>
+                    <h3 data-i18n="f1_t">Instant recording</h3>
+                    <p data-i18n="f1_d">One tap to start. Watch a live waveform and timer while high-quality audio is captured and saved automatically.</p>
+                </article>
+                <article class="card reveal">
+                    <div class="icon">⏰</div>
+                    <h3 data-i18n="f2_t">Scheduled recordings</h3>
+                    <p data-i18n="f2_d">Set one-time or weekly repeating recordings. They start automatically in the background — even when your phone is locked.</p>
+                </article>
+                <article class="card reveal">
+                    <div class="icon">📅</div>
+                    <h3 data-i18n="f3_t">Calendar overview</h3>
+                    <p data-i18n="f3_d">See every recorded and scheduled session on a monthly calendar and jump straight to any day.</p>
+                </article>
+                <article class="card reveal">
+                    <div class="icon">🧠</div>
+                    <h3 data-i18n="f4_t">Whisper AI transcription</h3>
+                    <p data-i18n="f4_d">High-accuracy speech-to-text in 90+ languages with Fast, Mid and Max models, English translation and timestamps.</p>
+                </article>
+                <article class="card reveal">
+                    <div class="icon">📝</div>
+                    <h3 data-i18n="f5_t">Edit &amp; export</h3>
+                    <p data-i18n="f5_d">Correct transcripts directly in the app and export them as PDF, DOCX or TXT — or share them to any app.</p>
+                </article>
+                <article class="card reveal">
+                    <div class="icon">🔒</div>
+                    <h3 data-i18n="f6_t">100% private &amp; offline</h3>
+                    <p data-i18n="f6_d">Audio and transcripts stay on your device. No accounts, no ads, no tracking, no cloud uploads.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= SCREENSHOTS (shown only if images exist in assets/screenshots/) ================= -->
+    <section class="block" id="screenshots" hidden>
+        <div class="container">
+            <div class="section-head reveal">
+                <h2 data-i18n="shots_title">A closer look</h2>
+                <p data-i18n="shots_sub">Clean, simple and built for everyday use.</p>
+            </div>
+            <div class="gallery">
+                <figure hidden><img src="assets/screenshots/screen-1.png" alt="" data-i18n-alt="shot_1" onload="showShot(this)" onerror="this.parentElement.remove()" /><figcaption data-i18n="shot_1">Record instantly</figcaption></figure>
+                <figure hidden><img src="assets/screenshots/screen-2.png" alt="" data-i18n-alt="shot_2" onload="showShot(this)" onerror="this.parentElement.remove()" /><figcaption data-i18n="shot_2">Schedule recordings</figcaption></figure>
+                <figure hidden><img src="assets/screenshots/screen-3.png" alt="" data-i18n-alt="shot_3" onload="showShot(this)" onerror="this.parentElement.remove()" /><figcaption data-i18n="shot_3">Browse your recordings</figcaption></figure>
+                <figure hidden><img src="assets/screenshots/screen-4.png" alt="" data-i18n-alt="shot_4" onload="showShot(this)" onerror="this.parentElement.remove()" /><figcaption data-i18n="shot_4">Calendar overview</figcaption></figure>
+                <figure hidden><img src="assets/screenshots/screen-5.png" alt="" data-i18n-alt="shot_5" onload="showShot(this)" onerror="this.parentElement.remove()" /><figcaption data-i18n="shot_5">AI transcription</figcaption></figure>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= HOW IT WORKS ================= -->
+    <section class="block" id="how">
+        <div class="container">
+            <div class="section-head reveal">
+                <h2 data-i18n="how_title">How it works</h2>
+                <p data-i18n="how_sub">Three simple steps from sound to searchable text.</p>
+            </div>
+            <div class="grid three steps">
+                <article class="card step reveal">
+                    <h3 data-i18n="s1_t">Record or schedule</h3>
+                    <p data-i18n="s1_d">Tap the red button to record now, or tap “+” in Schedule to plan a one-time or weekly recording.</p>
+                </article>
+                <article class="card step reveal">
+                    <h3 data-i18n="s2_t">Transcribe on-device</h3>
+                    <p data-i18n="s2_d">Open a recording, pick a model and language, and let Whisper AI transcribe it — fully offline, even in the background.</p>
+                </article>
+                <article class="card step reveal">
+                    <h3 data-i18n="s3_t">Edit, export &amp; share</h3>
+                    <p data-i18n="s3_d">Polish the text, then export to PDF, DOCX or TXT, or share the audio and transcript in seconds.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= PREMIUM ================= -->
+    <section class="block" id="premium" style="padding-top: 0;">
+        <div class="container">
+            <div class="premium reveal">
+                <div class="premium-inner">
+                    <div>
+                        <span class="eyebrow" data-i18n="premium_eyebrow">Premium</span>
+                        <h2 data-i18n="premium_title">Pay once. Unlock everything forever.</h2>
+                        <p data-i18n="premium_desc">No subscriptions, no monthly fees. A single one-time purchase unlocks all Premium features for good.</p>
+                        <p class="trial-note" data-i18n="premium_trial">🎁 Try before you buy: one free Premium transcription, plus one one-time and one repeating scheduled recording.</p>
+                    </div>
+                    <ul class="check-list">
+                        <li data-i18n="p1">Unlimited one-time and weekly repeating scheduled recordings</li>
+                        <li data-i18n="p2">High-accuracy Whisper AI — Fast, Mid and Max models in 90+ languages</li>
+                        <li data-i18n="p3">Translation to English and optional timestamps</li>
+                        <li data-i18n="p4">Editable transcripts with PDF, DOCX and TXT export</li>
+                        <li data-i18n="p5">Everything runs locally — zero cloud uploads</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= PRIVACY ================= -->
+    <section class="block alt" id="privacy">
+        <div class="container">
+            <div class="privacy reveal">
+                <div class="shield">🛡️</div>
+                <h2 data-i18n="privacy_title">Your audio never leaves your device</h2>
+                <p data-i18n="privacy_desc">Recordings and transcripts are created, processed and stored locally. Record Scheduler has no servers collecting your data — what you record stays yours.</p>
+                <div class="pills">
+                    <span data-i18n="pill_1">No account</span>
+                    <span data-i18n="pill_2">No ads</span>
+                    <span data-i18n="pill_3">No tracking</span>
+                    <span data-i18n="pill_4">Works offline</span>
+                </div>
+                <a href="privacy-policy.html" data-i18n="privacy_link">Read the privacy policy →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= FINAL CTA ================= -->
+    <section class="block" id="download">
+        <div class="container final-cta reveal">
+            <img class="app-icon" src="assets/AppIcon.png" alt="Record Scheduler app icon" width="96" height="96" />
+            <h2 data-i18n="cta_title">Never miss an important moment again</h2>
+            <p data-i18n="cta_sub">Download Record Scheduler for free on Google Play.</p>
+            <a class="play-badge play-link" href="https://play.google.com/store/apps/details?id=com.beta.recordingApp" target="_blank" rel="noopener">
+                <img class="play-badge-img" src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" data-i18n-alt="badge_alt" width="216" height="64" />
+            </a>
+        </div>
+    </section>
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+    <div class="container footer-inner">
+        <p>&copy; <span class="year"></span> Del_. <span data-i18n="rights">All rights reserved.</span></p>
+        <nav class="footer-links" aria-label="Footer">
+            <a href="support.html" data-i18n="footer_support">Support</a>
+            <a href="privacy-policy.html" data-i18n="footer_privacy">Privacy Policy</a>
+            <a href="mailto:casdelamir@gmail.com?subject=Record%20Scheduler" data-i18n="footer_contact">Contact</a>
+        </nav>
+    </div>
+    <div class="container">
+        <p style="margin-top: 16px; font-size: 0.78rem;" data-i18n="legal">Google Play and the Google Play logo are trademarks of Google LLC.</p>
+    </div>
+</footer>
+
+<script>
+    // ---------- Config ----------
+    const PACKAGE_ID = "com.beta.recordingApp";
+    const REFERRER = "utm_source%3Dwebsite%26utm_medium%3Dlanding_page%26utm_campaign%3Dpromo";
+    const supportedLangs = ["en", "bg", "es"];
+
+    // ---------- Translations (EN is read from the DOM) ----------
+    const i18n = {
+      bg: {
+        page_title: "Планирани записи — планирайте, записвайте и превръщайте аудио в текст",
+        meta_desc: "Записвайте аудио веднага или автоматично в избран от вас час и го превръщайте в текст с поверителен офлайн Whisper AI на над 90 езика. Изтеглете от Google Play.",
+        app_name: "Планирани записи",
+        nav_cta: "Изтегли",
+        badge_alt: "Изтеглете от Google Play",
+        hero_eyebrow: "Диктофон · Планиране · AI на устройството",
+        hero_title_1: "Планирайте. Записвайте.",
+        hero_title_2: "Превърнете в текст.",
+        hero_lead: "„Планирани записи“ записва аудио веднага — или автоматично точно в избрания от вас час — и го превръща в текст с поверителен, офлайн Whisper AI.",
+        hero_note: "Безплатно изтегляне · Еднократно Премиум отключване · Без абонаменти",
+        mock_sched_title: "Седмичен график",
+        mock_sched_sub: "Пон · Ср · Пет — 09:00",
+        mock_chip: "Стартиран автоматично · 09:00",
+        mock_recording: "Записва се…",
+        mock_transcribing: "Превръщане в текст офлайн…",
+        tab_record: "Запис",
+        tab_list: "Списък",
+        tab_schedule: "Планиране",
+        tab_calendar: "Календар",
+        features_title: "Всичко необходимо, за да запазите всяка дума",
+        features_sub: "От бърза гласова бележка до седмична лекция — записвайте, подреждайте и превръщайте в текст, без данните да напускат устройството ви.",
+        f1_t: "Моментален запис",
+        f1_d: "Едно докосване и започвате. Следете вълната и таймера на живо, докато аудиото се записва и запазва автоматично.",
+        f2_t: "Планирани записи",
+        f2_d: "Задайте еднократни или седмично повтарящи се записи. Те стартират автоматично във фонов режим — дори при заключен телефон.",
+        f3_t: "Календар",
+        f3_d: "Вижте всички направени и планирани записи в месечен календар и отидете директно на всеки ден.",
+        f4_t: "Whisper AI транскрипция",
+        f4_d: "Високоточно превръщане на реч в текст на над 90 езика с модели Fast, Mid и Max, превод на английски и времеви маркери.",
+        f5_t: "Редакция и експорт",
+        f5_d: "Коригирайте текста директно в приложението и го експортирайте като PDF, DOCX или TXT — или го споделете във всяко приложение.",
+        f6_t: "100% поверително и офлайн",
+        f6_d: "Аудиото и текстовете остават на устройството ви. Без акаунти, без реклами, без проследяване, без качване в облака.",
+        shots_title: "Отблизо",
+        shots_sub: "Изчистено, лесно и създадено за ежедневна употреба.",
+        shot_1: "Моментален запис",
+        shot_2: "Планиране на записи",
+        shot_3: "Всички записи",
+        shot_4: "Календар",
+        shot_5: "AI транскрипция",
+        how_title: "Как работи",
+        how_sub: "Три лесни стъпки от звук до текст.",
+        s1_t: "Запишете или планирайте",
+        s1_d: "Докоснете червения бутон, за да запишете сега, или „+“ в Планиране, за да зададете еднократен или седмичен запис.",
+        s2_t: "Превърнете в текст на устройството",
+        s2_d: "Отворете запис, изберете модел и език и оставете Whisper AI да го превърне в текст — изцяло офлайн, дори във фонов режим.",
+        s3_t: "Редактирайте, експортирайте и споделете",
+        s3_d: "Изгладете текста и го експортирайте като PDF, DOCX или TXT или споделете аудиото и текста за секунди.",
+        premium_eyebrow: "Премиум",
+        premium_title: "Платете веднъж. Отключете всичко завинаги.",
+        premium_desc: "Без абонаменти и месечни такси. Една еднократна покупка отключва всички Премиум функции завинаги.",
+        premium_trial: "🎁 Опитайте преди да купите: една безплатна Премиум транскрипция, плюс един еднократен и един повтарящ се планиран запис.",
+        p1: "Неограничени еднократни и седмично повтарящи се планирани записи",
+        p2: "Високоточен Whisper AI — модели Fast, Mid и Max на над 90 езика",
+        p3: "Превод на английски и времеви маркери по желание",
+        p4: "Редактируеми текстове с експорт в PDF, DOCX и TXT",
+        p5: "Всичко работи локално — нищо не се качва в облака",
+        privacy_title: "Аудиото ви никога не напуска устройството",
+        privacy_desc: "Записите и текстовете се създават, обработват и съхраняват локално. „Планирани записи“ няма сървъри, които събират данните ви — записаното остава ваше.",
+        pill_1: "Без акаунт",
+        pill_2: "Без реклами",
+        pill_3: "Без проследяване",
+        pill_4: "Работи офлайн",
+        privacy_link: "Прочетете политиката за поверителност →",
+        cta_title: "Никога повече не пропускайте важен момент",
+        cta_sub: "Изтеглете „Планирани записи“ безплатно от Google Play.",
+        rights: "Всички права запазени.",
+        footer_support: "Поддръжка",
+        footer_privacy: "Поверителност",
+        footer_contact: "Контакт",
+        legal: "Google Play и логото на Google Play са търговски марки на Google LLC."
+      },
+      es: {
+        page_title: "Planificador de Grabaciones — programa, graba y transcribe audio en privado",
+        meta_desc: "Graba audio al instante o automáticamente a la hora que elijas y transcríbelo con Whisper AI privado y sin conexión en más de 90 idiomas. Disponible en Google Play.",
+        app_name: "Planificador de Grabaciones",
+        nav_cta: "Descargar",
+        badge_alt: "Disponible en Google Play",
+        hero_eyebrow: "Grabadora · Planificador · IA en el dispositivo",
+        hero_title_1: "Planea. Graba.",
+        hero_title_2: "Transcribe.",
+        hero_lead: "Planificador de Grabaciones graba audio al instante —o automáticamente a la hora exacta que elijas— y lo convierte en texto con Whisper AI privado y sin conexión.",
+        hero_note: "Descarga gratuita · Premium con pago único · Sin suscripciones",
+        mock_sched_title: "Programación semanal",
+        mock_sched_sub: "Lun · Mié · Vie — 09:00",
+        mock_chip: "Iniciada automáticamente · 09:00",
+        mock_recording: "Grabando…",
+        mock_transcribing: "Transcribiendo sin conexión…",
+        tab_record: "Grabar",
+        tab_list: "Lista",
+        tab_schedule: "Programar",
+        tab_calendar: "Calendario",
+        features_title: "Todo lo que necesitas para no perder ni una palabra",
+        features_sub: "Desde una nota de voz rápida hasta una clase semanal: graba, organiza y transcribe sin que nada salga de tu dispositivo.",
+        f1_t: "Grabación instantánea",
+        f1_d: "Un toque y listo. Observa la onda y el temporizador en tiempo real mientras el audio se graba y se guarda automáticamente.",
+        f2_t: "Grabaciones programadas",
+        f2_d: "Crea grabaciones únicas o semanales. Se inician automáticamente en segundo plano, incluso con el teléfono bloqueado.",
+        f3_t: "Vista de calendario",
+        f3_d: "Consulta todas las sesiones grabadas y programadas en un calendario mensual y accede directamente a cualquier día.",
+        f4_t: "Transcripción con Whisper AI",
+        f4_d: "Voz a texto de alta precisión en más de 90 idiomas con modelos Fast, Mid y Max, traducción al inglés y marcas de tiempo.",
+        f5_t: "Edita y exporta",
+        f5_d: "Corrige las transcripciones en la app y expórtalas a PDF, DOCX o TXT, o compártelas con cualquier aplicación.",
+        f6_t: "100% privado y sin conexión",
+        f6_d: "El audio y las transcripciones permanecen en tu dispositivo. Sin cuentas, sin anuncios, sin rastreo y sin subidas a la nube.",
+        shots_title: "Echa un vistazo",
+        shots_sub: "Limpia, sencilla y pensada para el día a día.",
+        shot_1: "Graba al instante",
+        shot_2: "Programa grabaciones",
+        shot_3: "Explora tus grabaciones",
+        shot_4: "Vista de calendario",
+        shot_5: "Transcripción con IA",
+        how_title: "Cómo funciona",
+        how_sub: "Tres pasos sencillos del sonido al texto.",
+        s1_t: "Graba o programa",
+        s1_d: "Toca el botón rojo para grabar ahora o toca “+” en Programar para crear una grabación única o semanal.",
+        s2_t: "Transcribe en el dispositivo",
+        s2_d: "Abre una grabación, elige modelo e idioma y deja que Whisper AI la transcriba, totalmente sin conexión e incluso en segundo plano.",
+        s3_t: "Edita, exporta y comparte",
+        s3_d: "Pule el texto y expórtalo a PDF, DOCX o TXT, o comparte el audio y la transcripción en segundos.",
+        premium_eyebrow: "Premium",
+        premium_title: "Paga una vez. Desbloquéalo todo para siempre.",
+        premium_desc: "Sin suscripciones ni cuotas mensuales. Una única compra desbloquea todas las funciones Premium para siempre.",
+        premium_trial: "🎁 Pruébalo antes de comprar: una transcripción Premium gratis, además de una grabación programada única y otra repetida.",
+        p1: "Grabaciones programadas únicas y semanales ilimitadas",
+        p2: "Whisper AI de alta precisión: modelos Fast, Mid y Max en más de 90 idiomas",
+        p3: "Traducción al inglés y marcas de tiempo opcionales",
+        p4: "Transcripciones editables con exportación a PDF, DOCX y TXT",
+        p5: "Todo se ejecuta localmente: cero subidas a la nube",
+        privacy_title: "Tu audio nunca sale de tu dispositivo",
+        privacy_desc: "Las grabaciones y transcripciones se crean, procesan y guardan localmente. Planificador de Grabaciones no tiene servidores que recopilen tus datos: lo que grabas es solo tuyo.",
+        pill_1: "Sin cuenta",
+        pill_2: "Sin anuncios",
+        pill_3: "Sin rastreo",
+        pill_4: "Funciona sin conexión",
+        privacy_link: "Lee la política de privacidad →",
+        cta_title: "No vuelvas a perderte un momento importante",
+        cta_sub: "Descarga Planificador de Grabaciones gratis en Google Play.",
+        rights: "Todos los derechos reservados.",
+        footer_support: "Soporte",
+        footer_privacy: "Política de privacidad",
+        footer_contact: "Contacto",
+        legal: "Google Play y el logotipo de Google Play son marcas comerciales de Google LLC."
+      }
+    };
+
+    // Capture English defaults from the DOM so EN text lives only in the HTML.
+    const en = {
+      page_title: document.title,
+      meta_desc: document.querySelector('meta[name="description"]').content
+    };
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+      if (!(el.dataset.i18n in en)) en[el.dataset.i18n] = el.textContent.trim();
+    });
+    document.querySelectorAll("[data-i18n-alt]").forEach((el) => {
+      if (!(el.dataset.i18nAlt in en)) en[el.dataset.i18nAlt] = el.alt;
+    });
+    i18n.en = en;
+
+    function playUrl(lang) {
+      return `https://play.google.com/store/apps/details?id=${PACKAGE_ID}&hl=${lang}&referrer=${REFERRER}`;
+    }
+
+    function badgeUrl(lang) {
+      return `https://play.google.com/intl/en_us/badges/static/images/badges/${lang}_badge_web_generic.png`;
+    }
+
+    function setLanguage(lang) {
+      if (!supportedLangs.includes(lang)) lang = "en";
+      const t = i18n[lang];
+      const fallback = i18n.en;
+
+      document.documentElement.lang = lang;
+      document.title = t.page_title || fallback.page_title;
+      document.querySelector('meta[name="description"]').content = t.meta_desc || fallback.meta_desc;
+
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        el.textContent = t[el.dataset.i18n] ?? fallback[el.dataset.i18n];
+      });
+      document.querySelectorAll("[data-i18n-alt]").forEach((el) => {
+        el.alt = t[el.dataset.i18nAlt] ?? fallback[el.dataset.i18nAlt];
+      });
+
+      document.querySelectorAll(".play-link").forEach((a) => (a.href = playUrl(lang)));
+      document.querySelectorAll(".play-badge-img").forEach((img) => {
+        img.onerror = () => { img.onerror = null; img.src = badgeUrl("en"); };
+        img.src = badgeUrl(lang);
+      });
+
+      document.querySelectorAll(".lang-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.lang === lang);
+      });
+    }
+
+    document.querySelectorAll(".lang-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const lang = btn.dataset.lang;
+        setLanguage(lang);
+        const url = new URL(window.location.href);
+        url.searchParams.set("lang", lang);
+        window.history.replaceState({}, "", url);
+      });
+    });
+
+    document.querySelectorAll(".year").forEach((el) => (el.textContent = new Date().getFullYear()));
+
+    const paramLang = new URLSearchParams(window.location.search).get("lang");
+    const browserLang = (navigator.language || "en").slice(0, 2).toLowerCase();
+    setLanguage(supportedLangs.includes(paramLang) ? paramLang : browserLang);
+
+    // ---------- Mockup: waveform bars + ticking timer ----------
+    const wave = document.getElementById("mock-wave");
+    if (wave) {
+      const BAR_COUNT = 34;
+      for (let i = 0; i < BAR_COUNT; i++) {
+        const bar = document.createElement("span");
+        const envelope = Math.sin((i / (BAR_COUNT - 1)) * Math.PI);
+        const h = 18 + envelope * 70 + Math.random() * 12;
+        bar.style.setProperty("--h", `${Math.min(h, 100)}%`);
+        bar.style.setProperty("--d", `${(-Math.random() * 1.1).toFixed(2)}s`);
+        wave.appendChild(bar);
+      }
+    }
+
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!reduceMotion) {
+      const timerEl = document.getElementById("mock-timer");
+      if (timerEl) {
+        let seconds = 12 * 60 + 48;
+        setInterval(() => {
+          seconds++;
+          const h = String(Math.floor(seconds / 3600)).padStart(2, "0");
+          const m = String(Math.floor((seconds % 3600) / 60)).padStart(2, "0");
+          const s = String(seconds % 60).padStart(2, "0");
+          timerEl.textContent = `${h}:${m}:${s}`;
+        }, 1000);
+      }
+    }
+
+    // ---------- Reveal on scroll ----------
+    const revealEls = document.querySelectorAll(".reveal");
+    if ("IntersectionObserver" in window && !reduceMotion) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      revealEls.forEach((el) => io.observe(el));
+    } else {
+      revealEls.forEach((el) => el.classList.add("visible"));
+    }
+</script>
+</body>
+</html>
